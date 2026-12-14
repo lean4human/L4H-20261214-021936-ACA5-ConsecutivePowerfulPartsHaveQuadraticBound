@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "27dcb488caeefdc178dbcc6c532635152943e3c98da93de3b6fdfb1a521fd3c5",
-      "source": {
-        "revision": "3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
-        "path": "README.md",
-        "sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, Diophantine Problems, printed page 68. The display introduced by “Perhaps” after the definition of the block product.",
-        "prior_credit": "Wouter van Doorn gave the Pell construction and Terence Tao verified the lifting. Boris Alexeev formalized the disproof with Aristotle. Feng and coauthors report Aletheia’s independent rediscovery."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed positive integer $k$, do there exist a constant $C_k>0$ and a threshold such that $G_2(n,k)<C_k n^2$ for every positive integer $n$ beyond the threshold?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于连续整数强幂部分乘积的二次上界猜想",
           "value": "冻结目标可验证从任意大起点出发、段长为三的反例族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "合格指数等于二时保留整个幂。空积为一。长度一、二均在范围内且满足各自的二次界，长度三是已知反例长度。",
+        "correspondence": {
+          "conclusion": "冻结目标逐量词表达是否对每个固定正段长都存在最终成立的严格二次界。证明目标给肯定回答，证明其否定给否定回答。",
+          "correspondence": "双语题面与冻结 Lean 对应正性、尾部量化、逐项乘积、实数常数和固定指数二。超过阈值与达到另一个整数阈值等价，有限个正起点可通过增大常数纳入。",
+          "definitions": "原书精确整除 pᵅ∥m 对应 Nat.factorization 取到的完整指数。Finset.range k 由 i+1 平移到书中的 1 至 k，且最终只使用 r=2。",
+          "hypotheses": "k、n 为正整数。实数 C>0 和正自然数阈值 N 在 n 之前选定，允许随 k 改变。",
+          "reviewer": "site-review-NLiRtjroMCM6ij95xfqlUtT1Mx3aAkOjjJ3V_PTtRwc",
+          "scope": "精确覆盖 E367 的二次上界猜想。第 69 页的固定比例重现、带正余量指数的弱上界及高阶强幂子问有各自的目标。",
+          "source_statement": "原书第八节印刷第 68 页末先定义 G(n,k)，由 Perhaps 引出严格二次上界 G(n,k)<cₖn²。第 69 页以其他命题继续讨论。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64"
+        },
+        "dependencies": "冻结目标导入 Mathlib。外部否证依赖 Pell 方程及素因子同余，移植时需要强幂定义、区间重编号和有限前缀界。",
+        "domains": "段长 k、起点 n 及阈值 N 取正自然数。实数只用于正系数及最终比较，素数幂和逐项连乘在自然数中形成。",
+        "evidence": {
+          "audit_sha256": "dd32590544552732c5606de9755bd3d032e77a57cbd08cd7bbb7ec902fd95f2f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1af220accd81402ed9a979d737b39521246fe9036676922784de47cf84151fb"
+        },
+        "nonvacuity": "任意正段长都具有无限多个有效起点。长度三的构造在每个尾部都可超过任意给定系数，因而完整决定这个全称真假问。",
+        "preparer": "site-publication-3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
+        "reviewer": "site-review-NLiRtjroMCM6ij95xfqlUtT1Mx3aAkOjjJ3V_PTtRwc",
+        "source_sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e",
+        "target_digest": "27dcb488caeefdc178dbcc6c532635152943e3c98da93de3b6fdfb1a521fd3c5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 68. The display introduced by “Perhaps” after the definition of the block product.",
+        "path": "README.md",
+        "prior_credit": "Wouter van Doorn gave the Pell construction and Terence Tao verified the lifting. Boris Alexeev formalized the disproof with Aristotle. Feng and coauthors report Aletheia’s independent rediscovery.",
+        "revision": "3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
+        "sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e"
+      },
+      "state": "ready",
+      "target_digest": "27dcb488caeefdc178dbcc6c532635152943e3c98da93de3b6fdfb1a521fd3c5"
     }
   }
 }
