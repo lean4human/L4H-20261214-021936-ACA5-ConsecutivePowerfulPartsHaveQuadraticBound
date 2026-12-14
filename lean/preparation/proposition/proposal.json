@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m=\\prod_p p^{v_p(m)}$ and an integer $r\\ge 2$, its $r$-full part is $B_r(m)=\\prod_{p:\\,v_p(m)\\ge r}p^{v_p(m)}$. Each factor includes the full exponent of the prime in $m$.",
+      "id": "prime-powers",
+      "lean_fragment": "let fullPart (r m : ℕ) : ℕ :=\n  (m.factorization.support.filter (fun p => r ≤ m.factorization p)).prod\n    (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n,k$，记 $G_r(n,k)=\\prod_{i=1}^{k}B_r(n+i)$。",
+      "id": "consecutive-block",
+      "lean_fragment": "let block (r n k : ℕ) : ℕ :=\n  (Finset.range k).prod (fun i => fullPart r (n + i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "空积为 $1$。",
+      "id": "empty-product",
+      "lean_fragment": "(m.factorization.support.filter (fun p => r ≤ m.factorization p)).prod\n    (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed positive integer $k$, do there exist a constant $C_k>0$ and a threshold",
+      "id": "positive-length-and-constant",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ C : ℝ, 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "和一个阈值，使得每个超过阈值的正整数 $n$",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都满足 $G_2(n,k)<C_k n^2$？",
+      "id": "strict-quadratic-bound",
+      "lean_fragment": "(block 2 n k : ℝ) < C * (n : ℝ) ^ (2 : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the original upper bound as a proposition. The length-three construction gives counterexamples beyond every threshold, and a proof of the negation of the frozen target is the applicable Lean4Human submission.",
+      "credit": "Paul Erdős and Ronald L. Graham stated the conjecture in their 1980 monograph. Wouter van Doorn found the Pell construction, and Terence Tao verified the lifting. Boris Alexeev formalized the disproof with Harmonic Aristotle. Tony Feng and coauthors document Aletheia’s independent rediscovery for the corresponding question about the powerful part of the whole product.",
+      "motivation": "Taking the powerful part of each member of a fixed consecutive block retains repeated prime factors. The question asks whether the resulting product has a quadratic upper bound as the starting integer grows.",
+      "statement": "For every fixed positive integer $k$, do there exist a constant $C_k>0$ and a threshold such that $G_2(n,k)<C_k n^2$ for every positive integer $n$ beyond the threshold?",
+      "title": "Erdős–Graham conjecture on a quadratic upper bound for consecutive powerful parts"
+    },
+    "zh": {
+      "contribution": "Lean 目标记录原书正向的上界猜想。段长三的构造在任意起点阈值之后都能给出反例，本站相应的解答方向是提交冻结命题的否证。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆在一九八〇年的专著中提出猜想。Wouter van Doorn 找到 Pell 方程构造，陶哲轩验证了同余提升，Boris Alexeev 使用 Harmonic Aristotle 将否证形式化。Tony Feng 等记录了 Aletheia 对相应整段乘积问题的独立再发现。",
+      "motivation": "对一段固定长度的连续整数，逐项保留出现至少两次的素因子的完整幂，再将所得部分相乘。原问考察起点增长时，这个乘积能否始终由依段长选择的二次上界控制。",
+      "statement": "对每个固定的正整数 $k$，是否存在常数 $C_k>0$ 和一个阈值，使得每个超过阈值的正整数 $n$ 都满足 $G_2(n,k)<C_k n^2$？",
+      "title": "埃尔德什与格雷厄姆关于连续整数强幂部分乘积的二次上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021936-ACA5-ConsecutivePowerfulPartsHaveQuadraticBound",
+  "review_scope": {
+    "boundary_cases": "合格指数等于二时保留整个幂。空积为一。长度一、二均在范围内且满足各自的二次界，长度三是已知反例长度。",
+    "correspondence": {
+      "conclusion": "冻结目标逐量词表达是否对每个固定正段长都存在最终成立的严格二次界。证明目标给肯定回答，证明其否定给否定回答。",
+      "correspondence": "双语题面与冻结 Lean 对应正性、尾部量化、逐项乘积、实数常数和固定指数二。超过阈值与达到另一个整数阈值等价，有限个正起点可通过增大常数纳入。",
+      "definitions": "原书精确整除 pᵅ∥m 对应 Nat.factorization 取到的完整指数。Finset.range k 由 i+1 平移到书中的 1 至 k，且最终只使用 r=2。",
+      "hypotheses": "k、n 为正整数。实数 C>0 和正自然数阈值 N 在 n 之前选定，允许随 k 改变。",
+      "reviewer": "site-review-NLiRtjroMCM6ij95xfqlUtT1Mx3aAkOjjJ3V_PTtRwc",
+      "scope": "精确覆盖 E367 的二次上界猜想。第 69 页的固定比例重现、带正余量指数的弱上界及高阶强幂子问有各自的目标。",
+      "source_statement": "原书第八节印刷第 68 页末先定义 G(n,k)，由 Perhaps 引出严格二次上界 G(n,k)<cₖn²。第 69 页以其他命题继续讨论。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64"
+    },
+    "dependencies": "冻结目标导入 Mathlib。外部否证依赖 Pell 方程及素因子同余，移植时需要强幂定义、区间重编号和有限前缀界。",
+    "domains": "段长 k、起点 n 及阈值 N 取正自然数。实数只用于正系数及最终比较，素数幂和逐项连乘在自然数中形成。",
+    "nonvacuity": "任意正段长都具有无限多个有效起点。长度三的构造在每个尾部都可超过任意给定系数，因而完整决定这个全称真假问。",
+    "preparer": "site-publication-3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
+    "reviewer": "site-review-NLiRtjroMCM6ij95xfqlUtT1Mx3aAkOjjJ3V_PTtRwc",
+    "source_sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e",
+    "target_digest": "27dcb488caeefdc178dbcc6c532635152943e3c98da93de3b6fdfb1a521fd3c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 8, Diophantine Problems, printed page 68. The display introduced by “Perhaps” after the definition of the block product.",
+    "path": "README.md",
+    "prior_credit": "Wouter van Doorn gave the Pell construction and Terence Tao verified the lifting. Boris Alexeev formalized the disproof with Aristotle. Feng and coauthors report Aletheia’s independent rediscovery.",
+    "revision": "3f02dfffdb28ec5fd94ce0261a78d7ca19448cfb",
+    "sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e"
+  },
+  "source_digest": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e",
+  "sources": {
+    "README.md": {
+      "sha256": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet fullPart (r m : ℕ) : ℕ :=\n  (m.factorization.support.filter (fun p => r ≤ m.factorization p)).prod\n    (fun p => p ^ m.factorization p)\nlet block (r n k : ℕ) : ℕ :=\n  (Finset.range k).prod (fun i => fullPart r (n + i + 1))\n∀ k : ℕ, 1 ≤ k → ∃ C : ℝ, 0 < C ∧\n  ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n    (block 2 n k : ℝ) < C * (n : ℝ) ^ (2 : ℕ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "27dcb488caeefdc178dbcc6c532635152943e3c98da93de3b6fdfb1a521fd3c5"
+  },
+  "target_id": "proposition"
+}

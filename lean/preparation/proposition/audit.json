@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数恰为 2 的素数被纳入，指数为 1 的素数被舍去。m=1 的支集为空，乘积为 1。",
+      "clause": "prime-powers",
+      "conclusion": "每个项贡献的是该项最大的二阶强幂因子。由素数指数逐点比较可得它整除该项，并支配其一切强幂因子。",
+      "definitions": "正整数 m 的因数分解支集列出具有正指数的素数。过滤器保留指数至少为 r 的素数，乘积使用其在 m 中的完整指数。",
+      "dependencies": "对应关系使用 Mathlib 的 Nat.factorization、Finsupp 支集和 Finset 乘积，以及正整数素因数分解的唯一性。",
+      "hypotheses": "自然数参数本身允许零，但实际调用的项是 n+i+1，且 n≥N≥1，满足原书精确整除记号对正整数的要求。",
+      "nonvacuity": "例如 m=72=2³乘3²，两种素数都通过过滤，结果仍为 72。m=12 时只保留 2²，得到 4。",
+      "quantifiers": "定义接受自然数阶数 r 与项 m。题面解释 r≥2 的情形，闭合命题只把 r 实例化为 2。",
+      "scope_and_credit": "印刷第 68 页先用 p 的精确幂整除定义 B，随后在猜想中使用 B₂。冻结定义与埃尔德什及格雷厄姆的逐项约定一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时只取 n+1。k=3 时依次取 n+1、n+2、n+3。range 0 的空乘积与定义兼容。",
+      "clause": "consecutive-block",
+      "conclusion": "block 2 n k 的自然数值等于双语题面定义的 G₂(n,k)。强幂部分发生在自然数加法得到每项之后。",
+      "definitions": "block 逐项计算 fullPart 后再连乘。其 k 个输入按顺序为 n+1 至 n+k，和原书 G 的输入一致。",
+      "dependencies": "对应关系依赖 Finset.range 的端点约定、有限乘积的重编号及前一公式所述素数指数过滤。",
+      "hypotheses": "进入正式目标的段长满足 k≥1，起点满足 n≥N≥1。每个输入 n+i+1 为正，取各项自然数乘积。",
+      "nonvacuity": "取 n=7 且 k=2，Lean 两项输入为 8 和 9，强幂部分分别为 8 和 9，乘积等于 72。",
+      "quantifiers": "内层有限乘积索引为 i=0 到 k−1，代换原稿索引 i+1 后，每个 1 到 k 的整数恰出现一次。",
+      "scope_and_credit": "逐项乘积取自埃尔德什及格雷厄姆 1980 年原书第 68 页。E935 先乘区间整数再取强幂部分，需要另证比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 m=6 的两个质因子的指数都是 1，二阶过滤为空。m=1 时连原始因数分解支集也是空集。",
+      "clause": "empty-product",
+      "conclusion": "没有符合阈值的素因数时，该项给连乘积贡献 1。因此一般的连乘对长度的扩张保持单调。",
+      "definitions": "Finset.prod 在空有限集上按自然数乘法的单位元求值。定义在正常取值域内给出 fullPart r m=1。",
+      "dependencies": "这里使用 Mathlib 的 Finset.prod_empty 和自然数乘法单位元的语义。无需对零的因数分解增加假设。",
+      "hypotheses": "二阶情形下，无平方因子的正整数和整数 1 均满足过滤后为空的条件。n、k 的正性由外层给出。",
+      "nonvacuity": "窗口可以混有空积项和非空积项。以 6、7、8 三项为例，前两项贡献 1，第三项贡献 8。",
+      "quantifiers": "只要正整数 m 没有指数达到阈值的素因数，任意合法阶数 r 对应的过滤支集便为空。",
+      "scope_and_credit": "空积约定把原书的指数过滤公式应用于无合格质因数的整数。它补全同一公式在双语题面中的边界取值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 和 k=2 都是问法内的有效长度，k=0 由前提排除。没有限制 C 在不同长度取相同的值。",
+      "clause": "positive-length-and-constant",
+      "conclusion": "原问是所有正段长共同满足存在上界常数的真假判断。一个固定正段长对每个候选常数和阈值均有反例便完整否证。",
+      "definitions": "题面下标 C_k 表明逐段长选择的常数。Lean 用存在量词的嵌套表达这一依赖，不必先定义常数函数。",
+      "dependencies": "这里只用自然数及实数的次序与存在量词。两个短窗口的上界来自强幂部分是原整数的正因子。",
+      "hypotheses": "1≤k 排除零段长，0<C 明示正实常数。猜想没有要求 C 是整数或预先给出统一数值。",
+      "nonvacuity": "对 n≥1，k=1 时 G₂≤n+1，k=2 时 G₂≤(n+1)(n+2)≤6n²。两段长分别可取正严格上界常数 3 和 7。",
+      "quantifiers": "先全称选择任意正自然数 k，才存在实常数 C。C 允许依赖 k，且在后续对起点 n 的全称量化之前已固定。",
+      "scope_and_credit": "原书的 c_k 表示常数随段长改变。van Doorn 和 Tao 的段长三反例用一个允许的 k 否证整个全称猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 在 Lean 中被包括。若题面使用 n>N₀，可取 N=max(1,N₀+1)。反向取 N₀=N−1。",
+      "clause": "eventual-threshold",
+      "conclusion": "每个固定段长上的最终严格上界与全体正起点上的严格上界等价，因为可增大常数以覆盖有限个正起点的归一化比值。",
+      "definitions": "Lean 用 n≥N 表达最终成立。中文的严格超过阈值可以把整数阈值上移一格，同一个正整数尾部仍被覆盖。",
+      "dependencies": "严格与非严格阈值的换算使用自然数离散性。吸收有限前缀使用正起点 n²>0 以及有限实数集合有上界。",
+      "hypotheses": "N≥1 联同 n≥N 推出 n≥1。阈值在选择 n 之前已固定，因而不能随反例起点变化。",
+      "nonvacuity": "任意正阈值之外仍有无限多个可测试起点。固定一个 n 的反例可通过提高阈值避开，因此否证需要任意大起点。",
+      "quantifiers": "正自然数 N 位于 C 之后、全称起点 n 之前，故 N 可随 k 及所选 C 而变，对后续全部足够大的 n 通用。",
+      "scope_and_credit": "原书二次界的正起点和固定长度在此保留。原稿显式写出阈值，与原书对全体正起点的常数上界等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在给定系数下等号也使严格小于失败。Pell 构造实际给出严格大于任意预定系数，因而覆盖等号边界。",
+      "clause": "strict-quadratic-bound",
+      "conclusion": "目标是原书 Perhaps 后面的正向严格小于命题 P。否证 P 要给某个正段长，使每个 C>0 和 N≥1 都有 n≥N 满足 G₂(n,k)≥C n²。",
+      "definitions": "Lean 先计算自然数的逐项乘积，再强制转换到实数。右边是实常数 C 乘以自然数指数二定义的实数平方。",
+      "dependencies": "仅用 Mathlib 的自然数乘积、实数转换、自然数指数和次序即可陈述。外部否证需要索引平移及同义的强幂定义。",
+      "hypotheses": "已有 C>0 与 n≥1 保证右侧尺度为正，可用 n² 归一化并保持不等式方向。",
+      "nonvacuity": "取段长三并用 Pell 解令前两项本身强幂、第三项含任意高的 5 的幂。归一化比值因此在任意阈值外无界。",
+      "quantifiers": "指数固定为二，阶数固定为二。比较对 N 之后每个 n 生效，左右使用的段长和起点与外层绑定一致。",
+      "scope_and_credit": "van Doorn 的构造及 Tao 的提升给出二次界的完整否证。原书第 69 页的弱上界、固定比例和高阶强幂问题分别有其他量词或尺度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1af220accd81402ed9a979d737b39521246fe9036676922784de47cf84151fb",
+  "repository": "lean4human/L4H-20261214-021936-ACA5-ConsecutivePowerfulPartsHaveQuadraticBound",
+  "reviewer_operation": "site-review-NLiRtjroMCM6ij95xfqlUtT1Mx3aAkOjjJ3V_PTtRwc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立目读 1980 年原书印刷页 68–69（PDF 页 64–65）。第 68 页的两处公式给出精确幂整除筛选、逐项索引和 Perhaps 引出的严格二次界。原书的按长度常数在一切正 n 上成立与正整数尾部上成立等价，增大常数覆盖有限前缀即可。第 69 页另写固定比例、弱指数界和高阶问题。冻结稿两种语言各有完整定义、正段长、长度依赖常数与尾部量词，Lean 采用同一正向闭合命题。van Doorn 与 Tao 的构造在段长三上使二次比值无界，足以否证全称范围。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64",
+  "source_digest": "fd9164ac71867aef7d133820fba55f82dffdfbf3580ceb31930c8e4fbd93f47e",
+  "target_id": "proposition"
+}
